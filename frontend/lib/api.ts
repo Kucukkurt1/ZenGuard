@@ -124,12 +124,18 @@ export class ApiError extends Error {
   }
 }
 
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_BASE?.replace(/\/$/, "") ||
-  "http://127.0.0.1:8000/api/v1";
+function resolveApiBase(): string {
+  if (typeof window !== "undefined") {
+    const host = window.location.hostname;
+    if (host && host !== "127.0.0.1" && host !== "localhost") {
+      return `http://${host}:8000/api/v1`;
+    }
+  }
+  return process.env.NEXT_PUBLIC_API_BASE?.replace(/\/$/, "") || "http://127.0.0.1:8000/api/v1";
+}
 
 export function apiBase(): string {
-  return API_BASE;
+  return resolveApiBase();
 }
 
 async function errorMessage(response: Response): Promise<string> {
@@ -157,7 +163,7 @@ async function errorMessage(response: Response): Promise<string> {
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(`${API_BASE}${path}`, {
+    response = await fetch(`${resolveApiBase()}${path}`, {
       ...init,
       headers: init?.body instanceof FormData ? init.headers : {
         Accept: "application/json",

@@ -209,6 +209,18 @@ body {
   }
 }
 
+.vm-screen,
+.vm-screen canvas {
+  cursor: none !important;
+}
+
+.vm-stage:fullscreen {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  transform: none;
+}
+
 .zg-pop {
   animation: zg-pop 320ms ease-out both;
 }

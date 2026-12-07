@@ -10,8 +10,10 @@ import { bandLabel, isTerminal } from "@/lib/score";
 import { AppShell } from "@/components/app-shell";
 import { ScoreBreakdown } from "@/components/score-breakdown";
 import { ScanProgress } from "@/components/scan-progress";
+import { DynamicResults } from "@/components/dynamic-results";
+import type { DynReport } from "@/lib/dynamic";
 
-const TABS = ["Özet", "Neden riskli", "Ne yapmalısınız", "Kayıt"] as const;
+const TABS = ["Özet", "Neden riskli", "Ne yapmalısınız", "Dinamik", "Kayıt"] as const;
 
 type Tab = (typeof TABS)[number];
 
@@ -54,6 +56,7 @@ export function ReportView({ id }: { id: string }) {
   const [error, setError] = useState<string | null>(null);
   const [missing, setMissing] = useState(false);
   const [tab, setTab] = useState<Tab>("Özet");
+  const [dynamic, setDynamic] = useState<DynReport | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -86,7 +89,23 @@ export function ReportView({ id }: { id: string }) {
     };
   }, [id]);
 
+  const sha = detail?.sha256;
+  useEffect(() => {
+    if (!sha) return;
+    let cancelled = false;
+    void fetch(`/api/dinamik/${sha}`, { cache: "no-store" })
+      .then((response) => (response.ok ? (response.json() as Promise<DynReport>) : null))
+      .then((report) => {
+        if (!cancelled) setDynamic(report);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [sha]);
+
   const narrative = detail ? narrate(detail) : null;
+  const tabs = TABS.filter((item) => item !== "Dinamik" || dynamic);
 
   return (
     <AppShell crumb={["Analiz Geçmişi", detail?.original_filename || "Rapor"]}>
@@ -144,7 +163,7 @@ export function ReportView({ id }: { id: string }) {
             ) : null}
 
             <div className="zg-line flex gap-1 border-b px-4 pt-3">
-              {TABS.map((item) => (
+              {tabs.map((item) => (
                 <button
                   key={item}
                   type="button"
@@ -162,6 +181,15 @@ export function ReportView({ id }: { id: string }) {
               {tab === "Özet" ? <Summary detail={detail} narrative={narrative} /> : null}
               {tab === "Neden riskli" ? <Why detail={detail} narrative={narrative} /> : null}
               {tab === "Ne yapmalısınız" ? <Actions detail={detail} narrative={narrative} /> : null}
+              {tab === "Dinamik" && dynamic ? (
+                <div className="space-y-3">
+                  <p className="zg-muted text-xs">
+                    Dosya izole Windows makinesinde {Math.round(dynamic.job.duration / 60)} dakika çalıştırıldı. Bu bölüm o çalıştırmada
+                    görülen davranışları gösterir; yukarıdaki skor statik taramanındır.
+                  </p>
+                  <DynamicResults report={dynamic} started={dynamic.job.started} />
+                </div>
+              ) : null}
               {tab === "Kayıt" ? <Record detail={detail} /> : null}
             </div>
           </article>

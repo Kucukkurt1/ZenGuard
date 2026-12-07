@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bell, CircleHelp, ClipboardList, FolderLock, History, ScanSearch, Settings, Users } from "lucide-react";
+import { Bell, CircleHelp, ClipboardList, FolderLock, History, Monitor, ScanSearch, Settings, Users } from "lucide-react";
 import { useHealth } from "@/components/use-health";
 
 const NAV = [
   { href: "/", label: "Tarama Merkezi", icon: ScanSearch },
   { href: "/history", label: "Analiz Geçmişi", icon: History },
+  { href: "/makine", label: "Sanal makine", icon: Monitor },
   { href: "/karantina", label: "Karantina", icon: FolderLock },
   { href: "/denetim", label: "Denetim kaydı", icon: ClipboardList },
   { href: "/kullanicilar", label: "Kullanıcılar", icon: Users },

@@ -23,6 +23,7 @@ dist/
 
 # Karantina ve yerel veri (repoya girmez)
 data/quarantine/
+data/vm/
 quarantine/
 
 # ClamAV yerel imza önbelleği

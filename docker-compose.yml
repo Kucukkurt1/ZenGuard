@@ -86,7 +86,7 @@ services:
       - quarantine:/var/lib/zenguard/quarantine
       - ./rules:/rules:ro
     ports:
-      - "127.0.0.1:8000:8000"
+      - "8000:8000"
     networks:
       - zenguard
     depends_on:

@@ -28,6 +28,7 @@ def create_app() -> FastAPI:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origin_list(),
+        allow_origin_regex=r"http://100\.(?:6[4-9]|[7-9]\d|1[0-1]\d|12[0-7])(?:\.\d{1,3}){2}:3000",
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
