@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" id="sekil-07" viewBox="0 0 900 910" width="900" height="910" font-family="Arial, Inter, Helvetica, sans-serif" role="img" aria-label="ClamAV ve YARA taraması">
+<title>ClamAV ve YARA taraması</title>
+<rect x="0" y="0" width="900" height="910" fill="#ffffff"/>
+<line x1="830.0" y1="74.0" x2="830.0" y2="836.0" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 5"/>
+<line x1="685.0" y1="74.0" x2="685.0" y2="836.0" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 5"/>
+<line x1="540.0" y1="74.0" x2="540.0" y2="836.0" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 5"/>
+<line x1="375.0" y1="74.0" x2="375.0" y2="836.0" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 5"/>
+<line x1="205.0" y1="74.0" x2="205.0" y2="836.0" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 5"/>
+<line x1="70.0" y1="74.0" x2="70.0" y2="836.0" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 5"/>
+<rect x="370.0" y="138.0" width="10.0" height="644.0" fill="#d4d4d4" stroke="#222222" stroke-width="1.1"/>
+<rect x="14.0" y="28.0" width="112.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="149.0" y="28.0" width="112.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="319.0" y="28.0" width="112.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="484.0" y="28.0" width="112.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="629.0" y="28.0" width="112.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="774.0" y="28.0" width="112.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<polyline points="370.0,162.0 70.0,162.0" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polygon points="70.0,162.0 80.0,157.5 80.0,166.5" fill="#111111" stroke="#222222" stroke-width="1.3"/>
+<polyline points="380.0,200.0 540.0,200.0" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polygon points="540.0,200.0 530.0,204.5 530.0,195.5" fill="#111111" stroke="#222222" stroke-width="1.3"/>
+<polyline points="540.0,238.0 380.0,238.0" fill="none" stroke="#222222" stroke-width="1.3" stroke-dasharray="6 4"/>
+<polyline points="390.0,233.0 380.0,238.0 390.0,243.0" fill="none" stroke="#222222" stroke-width="1.4"/>
+<polyline points="370.0,354.5 205.0,354.5" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polygon points="205.0,354.5 215.0,350.0 215.0,359.0" fill="#111111" stroke="#222222" stroke-width="1.3"/>
+<polyline points="380.0,392.5 685.0,392.5" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polygon points="685.0,392.5 675.0,397.0 675.0,388.0" fill="#111111" stroke="#222222" stroke-width="1.3"/>
+<polyline points="685.0,430.5 380.0,430.5" fill="none" stroke="#222222" stroke-width="1.3" stroke-dasharray="6 4"/>
+<polyline points="390.0,425.5 380.0,430.5 390.0,435.5" fill="none" stroke="#222222" stroke-width="1.4"/>
+<polyline points="380.0,468.5 830.0,468.5" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polygon points="830.0,468.5 820.0,473.0 820.0,464.0" fill="#111111" stroke="#222222" stroke-width="1.3"/>
+<polyline points="830.0,506.5 380.0,506.5" fill="none" stroke="#222222" stroke-width="1.3" stroke-dasharray="6 4"/>
+<polyline points="390.0,501.5 380.0,506.5 390.0,511.5" fill="none" stroke="#222222" stroke-width="1.4"/>
+<polyline points="380.0,525.5 406.0,525.5 406.0,545.5 380.0,545.5" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polygon points="380.0,545.5 390.0,541.0 390.0,550.0" fill="#111111" stroke="#222222" stroke-width="1.3"/>
+<rect x="155.0" y="256.0" width="725.0" height="303.5" fill="none" stroke="#555555" stroke-width="1.2"/>
+<polyline points="370.0,627.5 70.0,627.5" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polygon points="70.0,627.5 80.0,623.0 80.0,632.0" fill="#111111" stroke="#222222" stroke-width="1.3"/>
+<rect x="20.0" y="575.5" width="395.0" height="66.0" fill="none" stroke="#555555" stroke-width="1.2"/>
+<polyline points="380.0,658.5 406.0,658.5 406.0,678.5 380.0,678.5" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polygon points="380.0,678.5 390.0,674.0 390.0,683.0" fill="#111111" stroke="#222222" stroke-width="1.3"/>
+<polyline points="370.0,732.0 70.0,732.0" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polygon points="70.0,732.0 80.0,727.5 80.0,736.5" fill="#111111" stroke="#222222" stroke-width="1.3"/>
+<polyline points="370.0,770.0 205.0,770.0" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polygon points="205.0,770.0 215.0,765.5 215.0,774.5" fill="#111111" stroke="#222222" stroke-width="1.3"/>
+<rect x="14.0" y="836.0" width="112.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="149.0" y="836.0" width="112.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="319.0" y="836.0" width="112.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="484.0" y="836.0" width="112.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="629.0" y="836.0" width="112.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="774.0" y="836.0" width="112.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<text x="70.0" y="48.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">PostgreSQL</text>
+<text x="70.0" y="65.0" font-size="11.5" text-anchor="middle" fill="#333333">analyses tablosu</text>
+<text x="205.0" y="48.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">Redis</text>
+<text x="205.0" y="65.0" font-size="11.5" text-anchor="middle" fill="#333333">ilerleme anahtarı</text>
+<text x="375.0" y="48.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">runner</text>
+<text x="375.0" y="65.0" font-size="11.5" text-anchor="middle" fill="#333333">arka plan görevi</text>
+<text x="540.0" y="48.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">Karantina</text>
+<text x="540.0" y="65.0" font-size="11.5" text-anchor="middle" fill="#333333">disk birimi</text>
+<text x="685.0" y="48.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">ClamAV</text>
+<text x="685.0" y="65.0" font-size="11.5" text-anchor="middle" fill="#333333">clamd servisi</text>
+<text x="830.0" y="48.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">YARA</text>
+<text x="830.0" y="65.0" font-size="11.5" text-anchor="middle" fill="#333333">süreç içi motor</text>
+<polygon points="20.0,98.0 870.0,98.0 880.0,108.0 880.0,126.0 20.0,126.0" fill="#f6f6f6" stroke="#666666"/>
+<polyline points="870.0,98.0 870.0,108.0 880.0,108.0" fill="none" stroke="#666666"/>
+<text x="30.0" y="116.0" font-size="12.5" text-anchor="start" fill="#333333" font-style="italic">Şekil 6&#x27;nın devamı: execute_analysis(id) ayrı iş parçacığında başlar.</text>
+<rect x="129.8" y="141.0" width="180.4" height="15.5" fill="#ffffff"/>
+<text x="220.0" y="153.0" font-size="13" text-anchor="middle" fill="#111111">12. UPDATE: status = running</text>
+<rect x="408.2" y="179.0" width="103.6" height="15.5" fill="#ffffff"/>
+<text x="460.0" y="191.0" font-size="13" text-anchor="middle" fill="#111111">13. Dosyayı okur</text>
+<rect x="404.6" y="217.0" width="110.8" height="15.5" fill="#ffffff"/>
+<text x="460.0" y="229.0" font-size="13" text-anchor="middle" fill="#111111">14. Dosya baytları</text>
+<polygon points="155.0,256.0 202.4,256.0 202.4,270.0 194.4,278.0 155.0,278.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.2"/>
+<text x="163.0" y="272.0" font-size="13" text-anchor="start" fill="#111111" font-weight="700">loop</text>
+<rect x="207.4" y="260.0" width="123.8" height="15.5" fill="#ffffff"/>
+<text x="210.4" y="272.0" font-size="13" text-anchor="start" fill="#111111" font-weight="700">[her üye dosya için</text>
+<rect x="207.4" y="275.5" width="111.6" height="15.5" fill="#ffffff"/>
+<text x="210.4" y="287.5" font-size="13" text-anchor="start" fill="#111111" font-weight="700">(arşiv değilse tek</text>
+<rect x="207.4" y="291.0" width="52.2" height="15.5" fill="#ffffff"/>
+<text x="210.4" y="303.0" font-size="13" text-anchor="start" fill="#111111" font-weight="700">dosya)]</text>
+<rect x="221.7" y="318.0" width="131.6" height="15.5" fill="#ffffff"/>
+<text x="287.5" y="330.0" font-size="13" text-anchor="middle" fill="#111111">15. İlerleme yüzdesini</text>
+<rect x="268.6" y="333.5" width="37.8" height="15.5" fill="#ffffff"/>
+<text x="287.5" y="345.5" font-size="13" text-anchor="middle" fill="#111111">yazar</text>
+<rect x="424.8" y="371.5" width="215.4" height="15.5" fill="#ffffff"/>
+<text x="532.5" y="383.5" font-size="13" text-anchor="middle" fill="#111111">16. zINSTREAM ile baytları gönderir</text>
+<rect x="436.8" y="409.5" width="191.4" height="15.5" fill="#ffffff"/>
+<text x="532.5" y="421.5" font-size="13" text-anchor="middle" fill="#111111">17. OK veya FOUND + imza adı</text>
+<rect x="519.3" y="447.5" width="171.4" height="15.5" fill="#ffffff"/>
+<text x="605.0" y="459.5" font-size="13" text-anchor="middle" fill="#111111">18. Kural kümesiyle eşleştirir</text>
+<rect x="487.9" y="485.5" width="234.2" height="15.5" fill="#ffffff"/>
+<text x="605.0" y="497.5" font-size="13" text-anchor="middle" fill="#111111">19. Eşleşen kurallar ve önem dereceleri</text>
+<rect x="411.0" y="527.8" width="212.7" height="15.5" fill="#ffffff"/>
+<text x="414.0" y="539.8" font-size="13" text-anchor="start" fill="#111111">20. Statik analiz: entropi, PE, makro</text>
+<polygon points="20.0,575.5 74.6,575.5 74.6,589.5 66.6,597.5 20.0,597.5" fill="#e9e9e9" stroke="#222222" stroke-width="1.2"/>
+<text x="28.0" y="591.5" font-size="13" text-anchor="start" fill="#111111" font-weight="700">break</text>
+<rect x="79.6" y="579.5" width="178.5" height="15.5" fill="#ffffff"/>
+<text x="82.6" y="591.5" font-size="13" text-anchor="start" fill="#111111" font-weight="700">[ClamAV veya YARA hatası]</text>
+<rect x="100.9" y="606.5" width="238.3" height="15.5" fill="#ffffff"/>
+<text x="220.0" y="618.5" font-size="13" text-anchor="middle" fill="#111111">21. UPDATE: status = failed, error_code</text>
+<rect x="411.0" y="660.8" width="312.4" height="15.5" fill="#ffffff"/>
+<text x="414.0" y="672.8" font-size="13" text-anchor="start" fill="#111111">22. build_report(): 0–100 puan, risk bandı, gerekçeler</text>
+<rect x="86.4" y="695.5" width="267.2" height="15.5" fill="#ffffff"/>
+<text x="220.0" y="707.5" font-size="13" text-anchor="middle" fill="#111111">23. UPDATE: status = completed, risk_score,</text>
+<rect x="172.2" y="711.0" width="95.6" height="15.5" fill="#ffffff"/>
+<text x="220.0" y="723.0" font-size="13" text-anchor="middle" fill="#111111">report (JSONB)</text>
+<rect x="226.5" y="749.0" width="122.0" height="15.5" fill="#ffffff"/>
+<text x="287.5" y="761.0" font-size="13" text-anchor="middle" fill="#111111">24. İlerleme = %100</text>
+<polygon points="20.0,788.0 870.0,788.0 880.0,798.0 880.0,816.0 20.0,816.0" fill="#f6f6f6" stroke="#666666"/>
+<polyline points="870.0,788.0 870.0,798.0 880.0,798.0" fill="none" stroke="#666666"/>
+<text x="30.0" y="806.0" font-size="12.5" text-anchor="start" fill="#333333" font-style="italic">Arşiv sınırı aşılırsa ClamAV ve YARA atlanır; durum rejected, puan 100 yazılır.</text>
+<text x="70.0" y="856.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">PostgreSQL</text>
+<text x="70.0" y="873.0" font-size="11.5" text-anchor="middle" fill="#333333">analyses tablosu</text>
+<text x="205.0" y="856.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">Redis</text>
+<text x="205.0" y="873.0" font-size="11.5" text-anchor="middle" fill="#333333">ilerleme anahtarı</text>
+<text x="375.0" y="856.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">runner</text>
+<text x="375.0" y="873.0" font-size="11.5" text-anchor="middle" fill="#333333">arka plan görevi</text>
+<text x="540.0" y="856.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">Karantina</text>
+<text x="540.0" y="873.0" font-size="11.5" text-anchor="middle" fill="#333333">disk birimi</text>
+<text x="685.0" y="856.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">ClamAV</text>
+<text x="685.0" y="873.0" font-size="11.5" text-anchor="middle" fill="#333333">clamd servisi</text>
+<text x="830.0" y="856.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">YARA</text>
+<text x="830.0" y="873.0" font-size="11.5" text-anchor="middle" fill="#333333">süreç içi motor</text>
+</svg>

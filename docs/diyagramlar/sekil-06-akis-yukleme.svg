@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" id="sekil-06" viewBox="0 0 900 866" width="900" height="866" font-family="Arial, Inter, Helvetica, sans-serif" role="img" aria-label="Dosya yükleme ve kayıt açma">
+<title>Dosya yükleme ve kayıt açma</title>
+<rect x="0" y="0" width="900" height="866" fill="#ffffff"/>
+<line x1="830.0" y1="74.0" x2="830.0" y2="792.0" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 5"/>
+<line x1="685.0" y1="74.0" x2="685.0" y2="792.0" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 5"/>
+<line x1="550.0" y1="74.0" x2="550.0" y2="792.0" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 5"/>
+<line x1="385.0" y1="74.0" x2="385.0" y2="792.0" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 5"/>
+<line x1="200.0" y1="74.0" x2="200.0" y2="792.0" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 5"/>
+<line x1="70.0" y1="74.0" x2="70.0" y2="792.0" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 5"/>
+<rect x="380.0" y="201.0" width="10.0" height="521.0" fill="#d4d4d4" stroke="#222222" stroke-width="1.1"/>
+<rect x="14.0" y="28.0" width="112.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="144.0" y="28.0" width="112.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="329.0" y="28.0" width="112.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="494.0" y="28.0" width="112.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="629.0" y="28.0" width="112.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="774.0" y="28.0" width="112.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<polyline points="70.0,133.5 200.0,133.5" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polygon points="200.0,133.5 190.0,138.0 190.0,129.0" fill="#111111" stroke="#222222" stroke-width="1.3"/>
+<polyline points="200.0,187.0 385.0,187.0" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polygon points="385.0,187.0 375.0,191.5 375.0,182.5" fill="#111111" stroke="#222222" stroke-width="1.3"/>
+<polyline points="390.0,240.5 685.0,240.5" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polygon points="685.0,240.5 675.0,245.0 675.0,236.0" fill="#111111" stroke="#222222" stroke-width="1.3"/>
+<polyline points="390.0,326.0 685.0,326.0" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polygon points="685.0,326.0 675.0,330.5 675.0,321.5" fill="#111111" stroke="#222222" stroke-width="1.3"/>
+<polyline points="380.0,364.0 200.0,364.0" fill="none" stroke="#222222" stroke-width="1.3" stroke-dasharray="6 4"/>
+<polyline points="210.0,359.0 200.0,364.0 210.0,369.0" fill="none" stroke="#222222" stroke-width="1.4"/>
+<rect x="160.0" y="258.5" width="565.0" height="119.5" fill="none" stroke="#555555" stroke-width="1.2"/>
+<polyline points="390.0,429.5 550.0,429.5" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polygon points="550.0,429.5 540.0,434.0 540.0,425.0" fill="#111111" stroke="#222222" stroke-width="1.3"/>
+<polyline points="550.0,467.5 390.0,467.5" fill="none" stroke="#222222" stroke-width="1.3" stroke-dasharray="6 4"/>
+<polyline points="400.0,462.5 390.0,467.5 400.0,472.5" fill="none" stroke="#222222" stroke-width="1.4"/>
+<polyline points="380.0,568.5 200.0,568.5" fill="none" stroke="#222222" stroke-width="1.3" stroke-dasharray="6 4"/>
+<polyline points="210.0,563.5 200.0,568.5 210.0,573.5" fill="none" stroke="#222222" stroke-width="1.4"/>
+<rect x="160.0" y="485.5" width="430.0" height="97.0" fill="none" stroke="#555555" stroke-width="1.2"/>
+<polyline points="390.0,634.0 550.0,634.0" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polygon points="550.0,634.0 540.0,638.5 540.0,629.5" fill="#111111" stroke="#222222" stroke-width="1.3"/>
+<polyline points="380.0,672.0 200.0,672.0" fill="none" stroke="#222222" stroke-width="1.3" stroke-dasharray="6 4"/>
+<polyline points="210.0,667.0 200.0,672.0 210.0,677.0" fill="none" stroke="#222222" stroke-width="1.4"/>
+<polyline points="390.0,710.0 830.0,710.0" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polygon points="830.0,710.0 820.0,714.5 820.0,705.5" fill="#111111" stroke="#222222" stroke-width="1.3"/>
+<rect x="14.0" y="792.0" width="112.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="144.0" y="792.0" width="112.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="329.0" y="792.0" width="112.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="494.0" y="792.0" width="112.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="629.0" y="792.0" width="112.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="774.0" y="792.0" width="112.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<text x="70.0" y="48.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">Kullanıcı</text>
+<text x="70.0" y="65.0" font-size="11.5" text-anchor="middle" fill="#333333">tarayıcı</text>
+<text x="200.0" y="48.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">Next.js</text>
+<text x="200.0" y="65.0" font-size="11.5" text-anchor="middle" fill="#333333">arayüz</text>
+<text x="385.0" y="48.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">FastAPI</text>
+<text x="385.0" y="65.0" font-size="11.5" text-anchor="middle" fill="#333333">analyses router</text>
+<text x="550.0" y="48.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">PostgreSQL</text>
+<text x="550.0" y="65.0" font-size="11.5" text-anchor="middle" fill="#333333">analyses tablosu</text>
+<text x="685.0" y="48.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">Karantina</text>
+<text x="685.0" y="65.0" font-size="11.5" text-anchor="middle" fill="#333333">disk birimi</text>
+<text x="830.0" y="48.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">runner</text>
+<text x="830.0" y="65.0" font-size="11.5" text-anchor="middle" fill="#333333">arka plan görevi</text>
+<rect x="74.9" y="97.0" width="120.2" height="15.5" fill="#ffffff"/>
+<text x="135.0" y="109.0" font-size="13" text-anchor="middle" fill="#111111">1. Dosyayı seçer ve</text>
+<rect x="115.0" y="112.5" width="40.1" height="15.5" fill="#ffffff"/>
+<text x="135.0" y="124.5" font-size="13" text-anchor="middle" fill="#111111">taratır</text>
+<rect x="216.2" y="150.5" width="152.6" height="15.5" fill="#ffffff"/>
+<text x="292.5" y="162.5" font-size="13" text-anchor="middle" fill="#111111">2. POST /api/v1/analyses</text>
+<rect x="241.1" y="166.0" width="102.8" height="15.5" fill="#ffffff"/>
+<text x="292.5" y="178.0" font-size="13" text-anchor="middle" fill="#111111">(multipart dosya)</text>
+<rect x="399.6" y="204.0" width="275.7" height="15.5" fill="#ffffff"/>
+<text x="537.5" y="216.0" font-size="13" text-anchor="middle" fill="#111111">3. Dosyayı 1 MiB&#x27;lık parçalarla yazar, SHA-256</text>
+<rect x="489.0" y="219.5" width="96.9" height="15.5" fill="#ffffff"/>
+<text x="537.5" y="231.5" font-size="13" text-anchor="middle" fill="#111111">özetini hesaplar</text>
+<polygon points="160.0,258.5 214.6,258.5 214.6,272.5 206.6,280.5 160.0,280.5" fill="#e9e9e9" stroke="#222222" stroke-width="1.2"/>
+<text x="168.0" y="274.5" font-size="13" text-anchor="start" fill="#111111" font-weight="700">break</text>
+<rect x="219.6" y="262.5" width="116.0" height="15.5" fill="#ffffff"/>
+<text x="222.6" y="274.5" font-size="13" text-anchor="start" fill="#111111" font-weight="700">[dosya 50 MiB&#x27;tan</text>
+<rect x="219.6" y="278.0" width="48.6" height="15.5" fill="#ffffff"/>
+<text x="222.6" y="290.0" font-size="13" text-anchor="start" fill="#111111" font-weight="700">büyük]</text>
+<rect x="454.7" y="305.0" width="165.7" height="15.5" fill="#ffffff"/>
+<text x="537.5" y="317.0" font-size="13" text-anchor="middle" fill="#111111">4. Yarım kalan dosyayı siler</text>
+<rect x="207.8" y="343.0" width="164.4" height="15.5" fill="#ffffff"/>
+<text x="290.0" y="355.0" font-size="13" text-anchor="middle" fill="#111111">5. 413 hatası; kayıt açılmaz</text>
+<rect x="418.6" y="393.0" width="102.8" height="15.5" fill="#ffffff"/>
+<text x="470.0" y="405.0" font-size="13" text-anchor="middle" fill="#111111">6. SELECT: aynı</text>
+<rect x="409.2" y="408.5" width="121.6" height="15.5" fill="#ffffff"/>
+<text x="470.0" y="420.5" font-size="13" text-anchor="middle" fill="#111111">SHA-256 kayıtlı mı?</text>
+<rect x="417.1" y="446.5" width="105.8" height="15.5" fill="#ffffff"/>
+<text x="470.0" y="458.5" font-size="13" text-anchor="middle" fill="#111111">7. Kayıt veya boş</text>
+<polygon points="160.0,485.5 214.6,485.5 214.6,499.5 206.6,507.5 160.0,507.5" fill="#e9e9e9" stroke="#222222" stroke-width="1.2"/>
+<text x="168.0" y="501.5" font-size="13" text-anchor="start" fill="#111111" font-weight="700">break</text>
+<rect x="219.6" y="489.5" width="81.2" height="15.5" fill="#ffffff"/>
+<text x="222.6" y="501.5" font-size="13" text-anchor="start" fill="#111111" font-weight="700">[kayıt var ve</text>
+<rect x="219.6" y="505.0" width="89.5" height="15.5" fill="#ffffff"/>
+<text x="222.6" y="517.0" font-size="13" text-anchor="start" fill="#111111" font-weight="700">rescan=false]</text>
+<rect x="221.2" y="532.0" width="137.6" height="15.5" fill="#ffffff"/>
+<text x="290.0" y="544.0" font-size="13" text-anchor="middle" fill="#111111">8. 202: var olan kaydın</text>
+<rect x="214.8" y="547.5" width="150.5" height="15.5" fill="#ffffff"/>
+<text x="290.0" y="559.5" font-size="13" text-anchor="middle" fill="#111111">kimliği; yeni satır açılmaz</text>
+<rect x="409.4" y="597.5" width="121.3" height="15.5" fill="#ffffff"/>
+<text x="470.0" y="609.5" font-size="13" text-anchor="middle" fill="#111111">9. INSERT: status =</text>
+<rect x="445.4" y="613.0" width="49.3" height="15.5" fill="#ffffff"/>
+<text x="470.0" y="625.0" font-size="13" text-anchor="middle" fill="#111111">queued</text>
+<rect x="210.7" y="651.0" width="158.6" height="15.5" fill="#ffffff"/>
+<text x="290.0" y="663.0" font-size="13" text-anchor="middle" fill="#111111">10. 202: id, sha256, status</text>
+<rect x="481.4" y="689.0" width="257.3" height="15.5" fill="#ffffff"/>
+<text x="610.0" y="701.0" font-size="13" text-anchor="middle" fill="#111111">11. BackgroundTasks: execute_analysis(id)</text>
+<polygon points="150.0,728.0 870.0,728.0 880.0,738.0 880.0,772.0 150.0,772.0" fill="#f6f6f6" stroke="#666666"/>
+<polyline points="870.0,728.0 870.0,738.0 880.0,738.0" fill="none" stroke="#666666"/>
+<text x="160.0" y="746.0" font-size="12.5" text-anchor="start" fill="#333333" font-style="italic">Arayüz ardından POST /analyses/{id}/run da çağırır. runner içindeki kilit, aynı kaydın iki kez taranmasını önler. Tarama Şekil</text>
+<text x="160.0" y="762.0" font-size="12.5" text-anchor="start" fill="#333333" font-style="italic">7&#x27;de, sonucun dönmesi Şekil 8&#x27;de sürer.</text>
+<text x="70.0" y="812.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">Kullanıcı</text>
+<text x="70.0" y="829.0" font-size="11.5" text-anchor="middle" fill="#333333">tarayıcı</text>
+<text x="200.0" y="812.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">Next.js</text>
+<text x="200.0" y="829.0" font-size="11.5" text-anchor="middle" fill="#333333">arayüz</text>
+<text x="385.0" y="812.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">FastAPI</text>
+<text x="385.0" y="829.0" font-size="11.5" text-anchor="middle" fill="#333333">analyses router</text>
+<text x="550.0" y="812.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">PostgreSQL</text>
+<text x="550.0" y="829.0" font-size="11.5" text-anchor="middle" fill="#333333">analyses tablosu</text>
+<text x="685.0" y="812.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">Karantina</text>
+<text x="685.0" y="829.0" font-size="11.5" text-anchor="middle" fill="#333333">disk birimi</text>
+<text x="830.0" y="812.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">runner</text>
+<text x="830.0" y="829.0" font-size="11.5" text-anchor="middle" fill="#333333">arka plan görevi</text>
+</svg>

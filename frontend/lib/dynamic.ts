@@ -79,6 +79,19 @@ export type DynService = {
 
 export type DynFile = { t: number; pid: number; image: string; action: string; path: string };
 
+export type DynDrop = {
+  path: string | null;
+  sha256: string | null;
+  size: number | null;
+  scan?: {
+    clamav?: string | null;
+    classification?: string | null;
+    signature?: string | null;
+    yara?: string[];
+    error?: string;
+  } | null;
+};
+
 export type DynRegistry = {
   t: number;
   pid: number;
@@ -101,7 +114,35 @@ export type DynPort = {
 
 export type DynEvent = { t: number; rel: number; kind: string; text: string; detail: string; pid: number | null };
 
-export type DynBehavior = { key: string; points: number; title: string; detail: string };
+export type DynBehavior = { key: string; points: number; title: string; detail: string; mitre?: string; mitreTitle?: string };
+
+export const MITRE_TACTIC: Record<string, string> = {
+  shell: "Çalıştırma",
+  evasion: "Savunmadan kaçınma",
+  persist: "Kalıcılık",
+  registry: "Savunmadan kaçınma",
+  drop: "Komuta kontrol",
+  mass: "Etki",
+  external: "Komuta kontrol",
+  dns: "Komuta kontrol",
+  http: "Komuta kontrol",
+  tls: "Komuta kontrol",
+  listen: "Komuta kontrol",
+};
+
+export const MITRE: Record<string, [string, string]> = {
+  shell: ["T1059", "Komut ve betik yorumlayıcısı"],
+  evasion: ["T1562.001", "Güvenlik aracını kapatma"],
+  persist: ["T1547.001", "Açılış kaydı, Run anahtarı"],
+  registry: ["T1112", "Kayıt defterini değiştirme"],
+  drop: ["T1105", "Dosya bırakma"],
+  mass: ["T1485", "Çok sayıda dosya yazma"],
+  external: ["T1071", "Uygulama katmanı protokolü"],
+  dns: ["T1071.004", "DNS"],
+  http: ["T1071.001", "Web protokolü"],
+  tls: ["T1071.001", "Web protokolü"],
+  listen: ["T1571", "Alışılmadık port"],
+};
 
 export type DynReport = {
   job: DynJob;
@@ -115,6 +156,7 @@ export type DynReport = {
   http: DynHttp[];
   services: DynService[];
   files: DynFile[];
+  drops?: DynDrop[];
   registry: DynRegistry[];
   ports: DynPort[];
   timeline: DynEvent[];

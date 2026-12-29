@@ -1,9 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Copy } from "lucide-react";
 import {
   dynamicBand,
+  MITRE,
+  MITRE_TACTIC,
   rel,
   type DynConnection,
   type DynFlow,
@@ -99,6 +101,103 @@ function processDepths(processes: DynProcess[]): Map<number, number> {
   return depth;
 }
 
+function processForest(processes: DynProcess[]): { roots: DynProcess[]; children: Map<number, DynProcess[]> } {
+  const byPid = new Map(processes.map((node) => [node.pid, node]));
+  const children = new Map<number, DynProcess[]>();
+  const roots: DynProcess[] = [];
+  for (const node of processes) {
+    if (node.ppid && byPid.has(node.ppid) && node.ppid !== node.pid) {
+      children.set(node.ppid, [...(children.get(node.ppid) ?? []), node]);
+    } else {
+      roots.push(node);
+    }
+  }
+  for (const list of children.values()) list.sort((a, b) => a.t - b.t);
+  roots.sort((a, b) => a.t - b.t);
+  return { roots, children };
+}
+
+function ProcessBranch({
+  node,
+  children,
+}: {
+  node: DynProcess;
+  children: Map<number, DynProcess[]>;
+}) {
+  const kids = children.get(node.pid) ?? [];
+  return (
+    <li className="relative">
+      <div className="zg-panel inline-flex min-w-[180px] max-w-full flex-col rounded-lg border px-3 py-2">
+        <span className="zg-title text-xs font-semibold">{node.name}</span>
+        <span className="zg-faint font-mono text-[10px]">PID {node.pid}</span>
+      </div>
+      {kids.length > 0 ? (
+        <ul className="ml-4 mt-2 space-y-2 border-l border-emerald-500/40 pl-4">
+          {kids.map((child) => (
+            <ProcessBranch key={child.pid} node={child} children={children} />
+          ))}
+        </ul>
+      ) : null}
+    </li>
+  );
+}
+
+function MitreMatrix({ behaviors }: { behaviors: DynReport["behaviors"] }) {
+  const tactics = ["Çalıştırma", "Kalıcılık", "Savunmadan kaçınma", "Komuta kontrol", "Etki"];
+  const fired = new Map<string, Array<{ code: string; title: string }>>();
+  for (const item of behaviors) {
+    const tactic = MITRE_TACTIC[item.key];
+    const code = item.mitre || MITRE[item.key]?.[0];
+    const title = item.mitreTitle || MITRE[item.key]?.[1] || item.title;
+    if (!tactic || !code) continue;
+    const current = fired.get(tactic) ?? [];
+    if (current.some((item) => item.code === code)) continue;
+    fired.set(tactic, [...current, { code, title }]);
+  }
+  return (
+    <section className="mt-5">
+      <h3 className="zg-title text-sm font-semibold">MITRE ATT&CK</h3>
+      <div className="mt-3 grid gap-2 md:grid-cols-5">
+        {tactics.map((tactic) => {
+          const items = fired.get(tactic) ?? [];
+          return (
+            <div key={tactic} className={`rounded-lg border p-2 ${items.length ? "border-rose-500/40 bg-rose-500/10" : "zg-line"}`}>
+              <p className="zg-faint text-[10px] font-semibold uppercase tracking-wider">{tactic}</p>
+              {items.length === 0 ? (
+                <p className="zg-muted mt-2 text-[11px]">İz yok</p>
+              ) : (
+                <ul className="mt-2 space-y-1.5">
+                  {items.map((item) => (
+                    <li key={item.code + item.title}>
+                      <p className="font-mono text-[11px] font-semibold text-rose-600">{item.code}</p>
+                      <p className="zg-muted text-[10px] leading-snug">{item.title}</p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function ProcessTree({ processes }: { processes: DynProcess[] }) {
+  const forest = useMemo(() => processForest(processes), [processes]);
+  if (forest.roots.length === 0) return null;
+  return (
+    <div className="zg-line mb-4 overflow-x-auto rounded-lg border p-3">
+      <p className="zg-title mb-2 text-xs font-semibold">Süreç ağacı</p>
+      <ul className="space-y-3">
+        {forest.roots.map((node) => (
+          <ProcessBranch key={node.pid} node={node} children={forest.children} />
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function orderedTree(processes: DynProcess[]): DynProcess[] {
   const children = new Map<number, DynProcess[]>();
   const pids = new Set(processes.map((node) => node.pid));
@@ -117,6 +216,34 @@ function orderedTree(processes: DynProcess[]): DynProcess[] {
   };
   roots.sort((a, b) => a.t - b.t).forEach(visit);
   return out;
+}
+
+function useScoreMotion(target: number) {
+  const [shown, setShown] = useState(0);
+  const shownRef = useRef(0);
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || shownRef.current === target) {
+      shownRef.current = target;
+      setShown(target);
+      return;
+    }
+    const from = shownRef.current;
+    const start = performance.now();
+    const duration = 900;
+    let frame = 0;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - (1 - t) ** 3;
+      const value = Math.round(from + (target - from) * eased);
+      shownRef.current = value;
+      setShown(value);
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [target]);
+  return shown;
 }
 
 function connectionState(row: DynConnection, flows: DynFlow[]): { text: string; tone: "red" | "amber" | "green" | "sky" | "slate" } {
@@ -142,7 +269,8 @@ export function DynamicResults({
   const t0 = started ?? report.job.started ?? report.job.created;
   const at = (t: number) => rel(t - t0);
   const external = report.flows.filter((flow) => flow.external);
-  const band = dynamicBand(report.score);
+  const shownScore = useScoreMotion(report.score);
+  const band = dynamicBand(shownScore);
   const counts: Record<TabKey, number | null> = {
     genel: null,
     surec: report.processes.length,
@@ -163,14 +291,17 @@ export function DynamicResults({
           <div>
             <p className="zg-faint text-[10px] font-semibold uppercase tracking-wider">Çalıştırma skoru</p>
             <div className="mt-1 flex items-baseline gap-2">
-              <span className={`font-mono text-5xl font-bold leading-none tabular-nums ${band.tone}`}>{report.score}</span>
+              <span className={`font-mono text-5xl font-bold leading-none tabular-nums ${band.tone}`}>{shownScore}</span>
               <span className="zg-faint font-mono text-sm">/100</span>
             </div>
           </div>
           <p className={`text-right text-sm font-semibold ${band.tone}`}>{band.label}</p>
         </div>
         <div className="mt-3 h-2 overflow-hidden rounded-full bg-black/10">
-          <div className={`h-full rounded-full ${band.tone === "text-rose-600" ? "bg-rose-500" : band.tone === "text-amber-600" ? "bg-amber-500" : "bg-sky-500"}`} style={{ width: `${Math.max(report.score, 2)}%` }} />
+          <div
+            className={`h-full rounded-full transition-[width] duration-700 ease-out ${band.tone === "text-rose-600" ? "bg-rose-500" : band.tone === "text-amber-600" ? "bg-amber-500" : "bg-sky-500"}`}
+            style={{ width: `${Math.max(shownScore, 2)}%` }}
+          />
         </div>
         <p className="zg-title mt-2 text-xs leading-relaxed">{report.summary || "Bu puan yalnız bu çalıştırmada görülen işlere göre."}</p>
       </div>
@@ -195,6 +326,7 @@ export function DynamicResults({
 
       <div className="pt-4">
         {tab === "genel" ? (
+          <>
           <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <section>
               <h3 className="zg-title text-sm font-semibold">Puan dağılımı</h3>
@@ -202,10 +334,20 @@ export function DynamicResults({
                 <p className="zg-title mt-4 text-sm">Kayda değer iz yok.</p>
               ) : (
                 <ul className="mt-3 space-y-2.5">
-                  {report.behaviors.map((item) => (
+                  {report.behaviors.map((item) => {
+                    const code = item.mitre || MITRE[item.key]?.[0];
+                    const technique = item.mitreTitle || MITRE[item.key]?.[1];
+                    return (
                     <li key={item.key}>
                       <div className="flex items-baseline justify-between gap-3">
-                        <p className="zg-title text-xs font-semibold">{item.title}</p>
+                        <p className="zg-title text-xs font-semibold">
+                          {item.title}
+                          {code ? (
+                            <span className="zg-faint ml-2 font-mono text-[10px] font-normal" title={technique}>
+                              {code}
+                            </span>
+                          ) : null}
+                        </p>
                         <span className="shrink-0 font-mono text-[11px] font-semibold text-rose-600">+{item.points}</span>
                       </div>
                       <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-emerald-900/10">
@@ -213,7 +355,8 @@ export function DynamicResults({
                       </div>
                       <p className="zg-muted mt-1 break-all font-mono text-[11px]">{item.detail}</p>
                     </li>
-                  ))}
+                    );
+                  })}
                 </ul>
               )}
               <h3 className="zg-title mt-5 text-sm font-semibold">Ne kadar iz var</h3>
@@ -297,12 +440,16 @@ export function DynamicResults({
               </div>
             </section>
           </div>
+          <MitreMatrix behaviors={report.behaviors} />
+          </>
         ) : null}
 
         {tab === "surec" ? (
           tree.length === 0 ? (
             <Empty>Süreç kaydı yok.</Empty>
           ) : (
+            <>
+            <ProcessTree processes={report.processes} />
             <Table head={["Başlangıç", "PID", "Süreç", "Komut satırı", "Bitiş"]}>
               {tree.map((node) => (
                 <tr key={node.pid} className="zg-row border-t">
@@ -321,6 +468,7 @@ export function DynamicResults({
                 </tr>
               ))}
             </Table>
+            </>
           )
         ) : null}
 
@@ -479,7 +627,29 @@ export function DynamicResults({
         ) : null}
 
         {tab === "dosya" ? (
-          report.files.length === 0 ? (
+          <div className="space-y-5">
+          {(report.drops?.length ?? 0) > 0 ? (
+            <section>
+              <h3 className="zg-title mb-1 text-sm font-semibold">Bırakılan dosya taraması</h3>
+              <p className="zg-muted mb-2 text-xs">Çalışan dosyanın diske yazdığı örnekler ClamAV ve YARA ile ayrıca tarandı.</p>
+              <Table head={["Dosya", "Boyut", "ClamAV", "YARA", "SHA-256"]}>
+                {report.drops!.map((drop, index) => (
+                  <tr key={index} className="zg-row border-t">
+                    <Td wrap>{drop.path || "—"}</Td>
+                    <Td mono>{drop.size ?? "—"}</Td>
+                    <Td>
+                      {drop.scan?.error
+                        ? drop.scan.error
+                        : drop.scan?.signature || drop.scan?.classification || (drop.scan ? "Temiz" : "Taranmadı")}
+                    </Td>
+                    <Td wrap>{drop.scan?.yara?.length ? drop.scan.yara.join(", ") : drop.scan && !drop.scan.error ? "Eşleşme yok" : "—"}</Td>
+                    <Td mono wrap>{drop.sha256 || "—"}</Td>
+                  </tr>
+                ))}
+              </Table>
+            </section>
+          ) : null}
+          {report.files.length === 0 ? (
             <Empty>Dosya oluşturulmadı ya da silinmedi.</Empty>
           ) : (
             <Table head={["Zaman", "İşlem", "Yol", "Süreç"]}>
@@ -496,7 +666,8 @@ export function DynamicResults({
                 </tr>
               ))}
             </Table>
-          )
+          )}
+          </div>
         ) : null}
 
         {tab === "kayit" ? (

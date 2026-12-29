@@ -166,7 +166,6 @@ function Copy-In($msg) {
   Copy-Item -LiteralPath $source -Destination $target -Force
   Unblock-File -LiteralPath $target
   if (-not (Test-Path -LiteralPath $target)) { Send @{ op = "err"; id = $id; msg = "Dosya masaüstüne kopyalanamadı." }; return }
-  Start-Process explorer.exe -ArgumentList $desk
   Send @{ op = "copied"; id = $id; path = $target }
 }
 
@@ -257,13 +256,19 @@ function Run-Job($msg) {
   }
   if ($batch.Count -gt 0) { Send @{ op = "evs"; job = $job; list = $batch } }
   foreach ($file in @($created.Keys)) {
-    if (Test-Path -LiteralPath $file) {
-      $hash = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLower()
-      $size = (Get-Item -LiteralPath $file).Length
-      Send @{ op = "drop"; job = $job; path = $file; sha256 = $hash; size = $size }
-    }
+    if (Test-Path -LiteralPath $file) { Send-Drop $job $file }
   }
   Send @{ op = "done"; job = $job }
+}
+
+function Send-Drop($job, $file) {
+  $hash = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLower()
+  $size = (Get-Item -LiteralPath $file).Length
+  $msg = @{ op = "drop"; job = $job; path = $file; sha256 = $hash; size = $size }
+  if ($size -gt 0 -and $size -le 2097152) {
+    try { $msg.data = [Convert]::ToBase64String([IO.File]::ReadAllBytes($file)) } catch {}
+  }
+  Send $msg
 }
 
 $seenProc = @{}
@@ -352,11 +357,7 @@ function Track-Existing($job, $rootPid, $name, $duration) {
   }
   if ($batch.Count -gt 0) { Send @{ op = "evs"; job = $job; list = $batch } }
   foreach ($file in @($created.Keys)) {
-    if (Test-Path -LiteralPath $file) {
-      $hash = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLower()
-      $size = (Get-Item -LiteralPath $file).Length
-      Send @{ op = "drop"; job = $job; path = $file; sha256 = $hash; size = $size }
-    }
+    if (Test-Path -LiteralPath $file) { Send-Drop $job $file }
   }
   Send @{ op = "done"; job = $job }
 }
@@ -366,7 +367,7 @@ Open-Port
 $lastHello = [DateTime]::MinValue
 while ($true) {
   if (((Get-Date) - $lastHello).TotalSeconds -ge 5) {
-    Send @{ op = "hello"; pid = $PID; services = $servicesPid; ver = 3 }
+    Send @{ op = "hello"; pid = $PID; services = $servicesPid; ver = 4 }
     $lastHello = Get-Date
   }
   foreach ($m in (Read-Messages)) {

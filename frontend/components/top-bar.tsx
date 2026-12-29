@@ -25,7 +25,7 @@ export function TopBar({
   }
 
   return (
-    <header className="zg-topbar flex h-14 shrink-0 items-center gap-4 border-b px-4">
+    <header className="zg-topbar flex h-14 shrink-0 items-center gap-4 border-b px-4 print:hidden">
       <p className="zg-muted hidden min-w-0 shrink-0 text-sm sm:block">
         {crumb.map((part, index) => (
           <span key={part}>

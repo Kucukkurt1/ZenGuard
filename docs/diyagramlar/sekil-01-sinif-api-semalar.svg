@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" id="sekil-01" viewBox="0 0 900 1078" width="900" height="1078" font-family="Arial, Inter, Helvetica, sans-serif" role="img" aria-label="Sınıf diyagramı: API ve yanıt şemaları">
+<title>Sınıf diyagramı: API ve yanıt şemaları</title>
+<rect x="0" y="0" width="900" height="1078" fill="#ffffff"/>
+<rect x="36.0" y="36.0" width="320.0" height="122.0" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<rect x="36.0" y="36.0" width="320.0" height="42.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.5"/>
+<rect x="36.0" y="158.0" width="320.0" height="26.0" fill="#ffffff" stroke="#9a9a9a" stroke-width="1"/>
+<rect x="36.0" y="256.0" width="320.0" height="266.0" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<rect x="36.0" y="256.0" width="320.0" height="42.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.5"/>
+<rect x="36.0" y="522.0" width="320.0" height="42.0" fill="#ffffff" stroke="#9a9a9a" stroke-width="1"/>
+<rect x="36.0" y="624.0" width="320.0" height="194.0" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<rect x="36.0" y="624.0" width="320.0" height="42.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.5"/>
+<rect x="36.0" y="818.0" width="320.0" height="26.0" fill="#ffffff" stroke="#9a9a9a" stroke-width="1"/>
+<rect x="494.0" y="36.0" width="370.0" height="140.0" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<rect x="494.0" y="36.0" width="370.0" height="42.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.5"/>
+<rect x="494.0" y="176.0" width="370.0" height="42.0" fill="#ffffff" stroke="#9a9a9a" stroke-width="1"/>
+<rect x="494.0" y="308.0" width="370.0" height="292.0" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<rect x="494.0" y="308.0" width="370.0" height="42.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.5"/>
+<polyline points="494.0,412.0 864.0,412.0" fill="none" stroke="#222222" stroke-width="1.1"/>
+<rect x="494.0" y="600.0" width="370.0" height="42.0" fill="#ffffff" stroke="#9a9a9a" stroke-width="1"/>
+<rect x="36.0" y="894.0" width="320.0" height="122.0" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<rect x="36.0" y="894.0" width="320.0" height="42.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.5"/>
+<rect x="36.0" y="1016.0" width="320.0" height="26.0" fill="#ffffff" stroke="#9a9a9a" stroke-width="1"/>
+<rect x="494.0" y="894.0" width="370.0" height="122.0" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<rect x="494.0" y="894.0" width="370.0" height="42.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.5"/>
+<rect x="494.0" y="1016.0" width="370.0" height="26.0" fill="#ffffff" stroke="#9a9a9a" stroke-width="1"/>
+<polyline points="679.0,308.0 679.0,218.0" fill="none" stroke="#222222" stroke-width="1.3" stroke-dasharray="6 4"/>
+<polyline points="684.0,228.0 679.0,218.0 674.0,228.0" fill="none" stroke="#222222" stroke-width="1.4"/>
+<polyline points="494.0,378.0 454.0,378.0 454.0,116.0 356.0,116.0" fill="none" stroke="#222222" stroke-width="1.3" stroke-dasharray="6 4"/>
+<polyline points="366.0,111.0 356.0,116.0 366.0,121.0" fill="none" stroke="#222222" stroke-width="1.4"/>
+<polyline points="494.0,508.0 454.0,508.0 454.0,714.0 356.0,714.0" fill="none" stroke="#222222" stroke-width="1.3" stroke-dasharray="6 4"/>
+<polyline points="366.0,709.0 356.0,714.0 366.0,719.0" fill="none" stroke="#222222" stroke-width="1.4"/>
+<polyline points="494.0,964.0 356.0,964.0" fill="none" stroke="#222222" stroke-width="1.3" stroke-dasharray="6 4"/>
+<polyline points="366.0,959.0 356.0,964.0 366.0,969.0" fill="none" stroke="#222222" stroke-width="1.4"/>
+<polyline points="196.0,184.0 196.0,256.0" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polyline points="191.0,246.0 196.0,256.0 201.0,246.0" fill="none" stroke="#222222" stroke-width="1.4"/>
+<polygon points="196.0,184.0 201.5,193.0 196.0,202.0 190.5,193.0" fill="#111111" stroke="#222222" stroke-width="1.3"/>
+<polyline points="196.0,624.0 196.0,564.0" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polygon points="196.0,564.0 204.0,578.0 188.0,578.0" fill="#ffffff" stroke="#222222" stroke-width="1.3"/>
+<text x="196.0" y="52.0" font-size="12" text-anchor="middle" fill="#333333" font-style="italic">«Pydantic BaseModel»</text>
+<text x="196.0" y="70.0" font-size="15" text-anchor="middle" fill="#111111" font-weight="700">AnalysisListResponse</text>
+<text x="46.0" y="95.0" font-size="13" text-anchor="start" fill="#111111">+ items: list[AnalysisSummary]</text>
+<text x="46.0" y="113.0" font-size="13" text-anchor="start" fill="#111111">+ limit: int</text>
+<text x="46.0" y="131.0" font-size="13" text-anchor="start" fill="#111111">+ offset: int</text>
+<text x="46.0" y="149.0" font-size="13" text-anchor="start" fill="#111111">+ total: int</text>
+<text x="46.0" y="174.0" font-size="12.5" text-anchor="start" fill="#333333" font-style="italic">Analiz geçmişini sayfa sayfa taşıyan liste yanıtı.</text>
+<text x="196.0" y="272.0" font-size="12" text-anchor="middle" fill="#333333" font-style="italic">«Pydantic BaseModel»</text>
+<text x="196.0" y="290.0" font-size="15" text-anchor="middle" fill="#111111" font-weight="700">AnalysisSummary</text>
+<text x="46.0" y="315.0" font-size="13" text-anchor="start" fill="#111111">+ id: UUID</text>
+<text x="46.0" y="333.0" font-size="13" text-anchor="start" fill="#111111">+ created_at, updated_at: datetime</text>
+<text x="46.0" y="351.0" font-size="13" text-anchor="start" fill="#111111">+ original_filename: str</text>
+<text x="46.0" y="369.0" font-size="13" text-anchor="start" fill="#111111">+ sha256: str</text>
+<text x="46.0" y="387.0" font-size="13" text-anchor="start" fill="#111111">+ size_bytes: int</text>
+<text x="46.0" y="405.0" font-size="13" text-anchor="start" fill="#111111">+ mime_type: str</text>
+<text x="46.0" y="423.0" font-size="13" text-anchor="start" fill="#111111">+ status: str</text>
+<text x="46.0" y="441.0" font-size="13" text-anchor="start" fill="#111111">+ risk_score: int | None</text>
+<text x="46.0" y="459.0" font-size="13" text-anchor="start" fill="#111111">+ risk_band: str | None</text>
+<text x="46.0" y="477.0" font-size="13" text-anchor="start" fill="#111111">+ coverage: str | None</text>
+<text x="46.0" y="495.0" font-size="13" text-anchor="start" fill="#111111">+ progress_percent: int | None</text>
+<text x="46.0" y="513.0" font-size="13" text-anchor="start" fill="#111111">+ progress_stage: str | None</text>
+<text x="46.0" y="538.0" font-size="12.5" text-anchor="start" fill="#333333" font-style="italic">Listede görünen özet kayıt; canlı ilerleme yüzdesini</text>
+<text x="46.0" y="554.0" font-size="12.5" text-anchor="start" fill="#333333" font-style="italic">de içerir.</text>
+<text x="196.0" y="640.0" font-size="12" text-anchor="middle" fill="#333333" font-style="italic">«Pydantic BaseModel»</text>
+<text x="196.0" y="658.0" font-size="15" text-anchor="middle" fill="#111111" font-weight="700">AnalysisDetail</text>
+<text x="46.0" y="683.0" font-size="13" text-anchor="start" fill="#111111">+ started_at, finished_at: datetime | None</text>
+<text x="46.0" y="701.0" font-size="13" text-anchor="start" fill="#111111">+ storage_path: str</text>
+<text x="46.0" y="719.0" font-size="13" text-anchor="start" fill="#111111">+ ruleset_version: str | None</text>
+<text x="46.0" y="737.0" font-size="13" text-anchor="start" fill="#111111">+ engine_versions: dict | None</text>
+<text x="46.0" y="755.0" font-size="13" text-anchor="start" fill="#111111">+ task_id: str | None</text>
+<text x="46.0" y="773.0" font-size="13" text-anchor="start" fill="#111111">+ error_code: str | None</text>
+<text x="46.0" y="791.0" font-size="13" text-anchor="start" fill="#111111">+ error_message: str | None</text>
+<text x="46.0" y="809.0" font-size="13" text-anchor="start" fill="#111111">+ report: dict | None</text>
+<text x="46.0" y="834.0" font-size="12.5" text-anchor="start" fill="#333333" font-style="italic">Tek analizin tam raporu; özet alanlarını miras alır.</text>
+<text x="679.0" y="52.0" font-size="12" text-anchor="middle" fill="#333333" font-style="italic">«Pydantic BaseModel»</text>
+<text x="679.0" y="70.0" font-size="15" text-anchor="middle" fill="#111111" font-weight="700">AnalysisUploadResponse</text>
+<text x="504.0" y="95.0" font-size="13" text-anchor="start" fill="#111111">+ id: UUID</text>
+<text x="504.0" y="113.0" font-size="13" text-anchor="start" fill="#111111">+ sha256: str</text>
+<text x="504.0" y="131.0" font-size="13" text-anchor="start" fill="#111111">+ status: str</text>
+<text x="504.0" y="149.0" font-size="13" text-anchor="start" fill="#111111">+ original_filename: str</text>
+<text x="504.0" y="167.0" font-size="13" text-anchor="start" fill="#111111">+ size_bytes: int</text>
+<text x="504.0" y="192.0" font-size="12.5" text-anchor="start" fill="#333333" font-style="italic">Yükleme, başlatma ve yeniden tarama isteklerine dönen kısa</text>
+<text x="504.0" y="208.0" font-size="12.5" text-anchor="start" fill="#333333" font-style="italic">yanıt.</text>
+<text x="679.0" y="324.0" font-size="12" text-anchor="middle" fill="#333333" font-style="italic">«FastAPI router»</text>
+<text x="679.0" y="342.0" font-size="15" text-anchor="middle" fill="#111111" font-weight="700">analyses</text>
+<text x="504.0" y="367.0" font-size="13" text-anchor="start" fill="#111111">+ prefix = /api/v1/analyses</text>
+<text x="504.0" y="385.0" font-size="13" text-anchor="start" fill="#111111">+ OPEN_STATUSES: tuple</text>
+<text x="504.0" y="403.0" font-size="13" text-anchor="start" fill="#111111">+ TERMINAL_STATUSES: tuple</text>
+<text x="504.0" y="429.0" font-size="13" text-anchor="start" fill="#111111">+ create_analysis(file, rescan)</text>
+<text x="504.0" y="447.0" font-size="13" text-anchor="start" fill="#111111">+ run_analysis(analysis_id)</text>
+<text x="504.0" y="465.0" font-size="13" text-anchor="start" fill="#111111">+ rescan_analysis(analysis_id)</text>
+<text x="504.0" y="483.0" font-size="13" text-anchor="start" fill="#111111">+ delete_analysis(analysis_id)</text>
+<text x="504.0" y="501.0" font-size="13" text-anchor="start" fill="#111111">+ get_analysis(analysis_id)</text>
+<text x="504.0" y="519.0" font-size="13" text-anchor="start" fill="#111111">+ list_analyses(limit, offset, sha256, status)</text>
+<text x="504.0" y="537.0" font-size="13" text-anchor="start" fill="#111111">- _kick(analysis_id)</text>
+<text x="504.0" y="555.0" font-size="13" text-anchor="start" fill="#111111">- _latest_by_statuses(session, sha256, statuses)</text>
+<text x="504.0" y="573.0" font-size="13" text-anchor="start" fill="#111111">- _present_detail(row)</text>
+<text x="504.0" y="591.0" font-size="13" text-anchor="start" fill="#111111">- _matched_lines(row)</text>
+<text x="504.0" y="616.0" font-size="12.5" text-anchor="start" fill="#333333" font-style="italic">Denetleyici katman: dosyayı alır, kaydı açar, taramayı arka</text>
+<text x="504.0" y="632.0" font-size="12.5" text-anchor="start" fill="#333333" font-style="italic">planda başlatır, sonucu JSON döner.</text>
+<text x="196.0" y="910.0" font-size="12" text-anchor="middle" fill="#333333" font-style="italic">«Pydantic BaseModel»</text>
+<text x="196.0" y="928.0" font-size="15" text-anchor="middle" fill="#111111" font-weight="700">HealthResponse</text>
+<text x="46.0" y="953.0" font-size="13" text-anchor="start" fill="#111111">+ api: str</text>
+<text x="46.0" y="971.0" font-size="13" text-anchor="start" fill="#111111">+ db: str</text>
+<text x="46.0" y="989.0" font-size="13" text-anchor="start" fill="#111111">+ redis: str</text>
+<text x="46.0" y="1007.0" font-size="13" text-anchor="start" fill="#111111">+ clamav: str</text>
+<text x="46.0" y="1032.0" font-size="12.5" text-anchor="start" fill="#333333" font-style="italic">Servislerin ok / down durumunu taşır.</text>
+<text x="679.0" y="910.0" font-size="12" text-anchor="middle" fill="#333333" font-style="italic">«FastAPI router»</text>
+<text x="679.0" y="928.0" font-size="15" text-anchor="middle" fill="#111111" font-weight="700">health</text>
+<text x="504.0" y="953.0" font-size="13" text-anchor="start" fill="#111111">+ health(session)</text>
+<text x="504.0" y="971.0" font-size="13" text-anchor="start" fill="#111111">+ check_db(session)</text>
+<text x="504.0" y="989.0" font-size="13" text-anchor="start" fill="#111111">+ check_redis()</text>
+<text x="504.0" y="1007.0" font-size="13" text-anchor="start" fill="#111111">+ check_clamav_tcp()</text>
+<text x="504.0" y="1032.0" font-size="12.5" text-anchor="start" fill="#333333" font-style="italic">PostgreSQL, Redis ve ClamAV erişimini aynı anda yoklar.</text>
+<text x="691.0" y="267.0" font-size="12" text-anchor="start" fill="#111111" font-style="italic">«döner»</text>
+<text x="372.0" y="108.0" font-size="12" text-anchor="start" fill="#111111" font-style="italic">«döner»</text>
+<text x="372.0" y="706.0" font-size="12" text-anchor="start" fill="#111111" font-style="italic">«döner»</text>
+<text x="425.0" y="956.0" font-size="12" text-anchor="middle" fill="#111111" font-style="italic">«döner»</text>
+<text x="210.0" y="202.0" font-size="12" text-anchor="start" fill="#111111" font-weight="700">1</text>
+<text x="210.0" y="246.0" font-size="12" text-anchor="start" fill="#111111" font-weight="700">0..*</text>
+<text x="182.0" y="224.0" font-size="12" text-anchor="end" fill="#111111" font-style="italic">içerir</text>
+<text x="210.0" y="604.0" font-size="12" text-anchor="start" fill="#111111" font-style="italic">kalıtım</text>
+</svg>

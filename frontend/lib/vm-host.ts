@@ -176,3 +176,48 @@ export function dynamicReport(sha256: string): unknown | null {
   if (!fs.existsSync(file)) return null;
   return JSON.parse(fs.readFileSync(file, "utf8"));
 }
+
+export function dynamicShot(sha256: string, index: number): Buffer | null {
+  const file = path.join(repoRoot(), "data", "dynamic", sha256, `shot-${index}.jpg`);
+  if (!fs.existsSync(file)) return null;
+  return fs.readFileSync(file);
+}
+
+export type DynamicRunSummary = {
+  sha256: string;
+  name: string;
+  score: number;
+  summary: string;
+  savedAt: number | null;
+  size: number;
+};
+
+export function listDynamicReports(): DynamicRunSummary[] {
+  const dir = path.join(repoRoot(), "data", "dynamic");
+  if (!fs.existsSync(dir)) return [];
+  const rows: DynamicRunSummary[] = [];
+  for (const name of fs.readdirSync(dir)) {
+    if (!name.endsWith(".json")) continue;
+    try {
+      const data = JSON.parse(fs.readFileSync(path.join(dir, name), "utf8")) as {
+        job?: { name?: string; sha256?: string; size?: number };
+        score?: number;
+        summary?: string;
+        savedAt?: number;
+      };
+      const sha256 = String(data.job?.sha256 || name.replace(/\.json$/, "")).toLowerCase();
+      if (!/^[a-f0-9]{64}$/.test(sha256)) continue;
+      rows.push({
+        sha256,
+        name: data.job?.name || sha256.slice(0, 12),
+        score: Number(data.score) || 0,
+        summary: data.summary || "",
+        savedAt: typeof data.savedAt === "number" ? data.savedAt : null,
+        size: Number(data.job?.size) || 0,
+      });
+    } catch {
+      continue;
+    }
+  }
+  return rows.sort((a, b) => (b.savedAt ?? 0) - (a.savedAt ?? 0));
+}

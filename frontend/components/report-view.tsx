@@ -12,6 +12,7 @@ import { ScoreBreakdown } from "@/components/score-breakdown";
 import { ScanProgress } from "@/components/scan-progress";
 import { DynamicResults } from "@/components/dynamic-results";
 import type { DynReport } from "@/lib/dynamic";
+import { downloadDynamicReport } from "@/lib/dynamic-report";
 
 const TABS = ["Özet", "Neden riskli", "Ne yapmalısınız", "Dinamik", "Kayıt"] as const;
 
@@ -110,10 +111,21 @@ export function ReportView({ id }: { id: string }) {
   return (
     <AppShell crumb={["Analiz Geçmişi", detail?.original_filename || "Rapor"]}>
       <div className="h-full overflow-auto px-4 py-4">
-        <Link href="/history" className="zg-accent mb-3 inline-flex items-center gap-1.5 text-xs font-semibold">
-          <ArrowLeft className="h-3.5 w-3.5" />
-          Analiz geçmişine dön
-        </Link>
+        <div className="mb-3 flex items-center justify-between gap-3 print:hidden">
+          <Link href="/history" className="zg-accent inline-flex items-center gap-1.5 text-xs font-semibold">
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Analiz geçmişine dön
+          </Link>
+          {detail ? (
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="zg-line zg-title inline-flex h-8 items-center rounded-md border px-3 text-xs font-semibold hover:bg-emerald-500/10"
+            >
+              Yazdır
+            </button>
+          ) : null}
+        </div>
 
         {missing ? (
           <p className="zg-panel rounded-lg border px-4 py-6 text-sm text-amber-800">
@@ -139,10 +151,20 @@ export function ReportView({ id }: { id: string }) {
                   ClamAV, YARA ve biçim incelemesi bu dosyada bulgu üretmedi.
                 </p>
               ) : null}
+              {dynamic && detail.risk_score !== null ? (
+                <p className="mt-3 max-w-3xl text-sm">
+                  Dosya açılmadan {detail.risk_score}/100. Makinede çalışınca {dynamic.score}/100.
+                </p>
+              ) : null}
               <div className="mt-4 flex flex-wrap items-center gap-2">
                 <span className={`rounded-full px-3 py-1 font-mono text-sm font-semibold ${banner(detail, narrative).chip}`}>
-                  {detail.risk_score === null ? "Skor yok" : `${detail.risk_score}/100`}
+                  {detail.risk_score === null ? "Açılmadan: skor yok" : `Açılmadan ${detail.risk_score}/100`}
                 </span>
+                {dynamic ? (
+                  <span className={`rounded-full px-3 py-1 font-mono text-sm font-semibold ${banner(detail, narrative).chip}`}>
+                    Çalışınca {dynamic.score}/100
+                  </span>
+                ) : null}
                 <span className={`truncate rounded-full px-3 py-1 text-xs ${banner(detail, narrative).chip}`} title={detail.original_filename}>
                   {detail.original_filename}
                 </span>
@@ -183,11 +205,24 @@ export function ReportView({ id }: { id: string }) {
               {tab === "Ne yapmalısınız" ? <Actions detail={detail} narrative={narrative} /> : null}
               {tab === "Dinamik" && dynamic ? (
                 <div className="space-y-3">
-                  <p className="zg-muted text-xs">
-                    Dosya izole Windows makinesinde {Math.round(dynamic.job.duration / 60)} dakika çalıştırıldı. Bu bölüm o çalıştırmada
-                    görülen davranışları gösterir; yukarıdaki skor statik taramanındır.
-                  </p>
-                  <DynamicResults report={dynamic} started={dynamic.job.started} />
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <p className="zg-muted text-xs">
+                      Dosya izole Windows makinesinde {Math.round(dynamic.job.duration / 60)} dakika çalıştırıldı. Yukarıdaki iki sayı ayrı:
+                      açılmadan taranan skor ve bu çalıştırmanın skoru.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => downloadDynamicReport(dynamic)}
+                      className="zg-btn inline-flex h-8 items-center rounded-md px-3 text-xs font-semibold"
+                    >
+                      Raporu indir
+                    </button>
+                  </div>
+                  <DynamicResults
+                    report={dynamic}
+                    started={dynamic.job.started}
+                    shotUrl={sha ? (n) => `/api/dinamik/${sha}/shot/${n}` : undefined}
+                  />
                 </div>
               ) : null}
               {tab === "Kayıt" ? <Record detail={detail} /> : null}

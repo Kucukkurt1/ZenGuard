@@ -6,6 +6,7 @@ import { Download, FileUp, FolderDown, History, LoaderCircle, LogOut, Maximize2,
 import { listAnalyses, startAnalysis, uploadAnalysis, type AnalysisSummary } from "@/lib/api";
 import { formatBytes, formatWhen } from "@/lib/format";
 import { clock, type DynJob, type DynReport } from "@/lib/dynamic";
+import { downloadDynamicReport } from "@/lib/dynamic-report";
 import { AppShell } from "@/components/app-shell";
 import { DynamicResults } from "@/components/dynamic-results";
 import { VmScreen } from "@/components/vm-screen";
@@ -76,7 +77,6 @@ export default function MachinePage() {
   const stageRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const dropRef = useRef<HTMLInputElement>(null);
-  const testSamplesRef = useRef(false);
 
   const refresh = useCallback(async () => {
     try {
@@ -96,20 +96,6 @@ export default function MachinePage() {
     const timer = window.setInterval(() => void refresh(), 2000);
     return () => window.clearInterval(timer);
   }, [refresh]);
-
-  useEffect(() => {
-    if (!session?.active) {
-      testSamplesRef.current = false;
-      return;
-    }
-    if (!session.agent || testSamplesRef.current) return;
-    testSamplesRef.current = true;
-    void fetch("/api/makine", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "testSamples" }),
-    }).catch(() => undefined);
-  }, [session?.active, session?.agent]);
 
   useEffect(() => {
     const onChange = () => setFull(document.fullscreenElement === stageRef.current);
@@ -553,14 +539,24 @@ export default function MachinePage() {
                 ))}
               </div>
               {shown ? (
-                <div className="ml-auto flex gap-2">
+                <div className="ml-auto flex flex-wrap gap-2">
+                  {shown.status === "done" && report ? (
+                    <button
+                      type="button"
+                      onClick={() => downloadDynamicReport(report)}
+                      className="zg-btn inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-xs font-semibold"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      Raporu indir
+                    </button>
+                  ) : null}
                   {shown.status === "done" ? (
                     <a
                       href={`/api/makine/analiz/${shown.id}/pcap`}
-                      className="zg-line zg-title inline-flex h-7 items-center gap-1.5 rounded-md border px-2.5 text-[11px] font-semibold hover:bg-emerald-500/10"
+                      className="zg-line zg-title inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-[11px] font-semibold hover:bg-emerald-500/10"
                     >
                       <Download className="h-3.5 w-3.5" />
-                      pcap
+                      Paket kaydı
                     </a>
                   ) : null}
                   {linked[shown.id] ? (

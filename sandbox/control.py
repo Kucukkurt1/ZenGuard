@@ -6,6 +6,7 @@ seri port üzerinden konuşur, süre ve kalp atışı dolunca oturumu tamamen si
 
 from __future__ import annotations
 
+import base64
 import hashlib
 import io
 import ipaddress
@@ -197,6 +198,7 @@ class Job:
         self.events: list[dict] = []
         self.net: list[dict] = []
         self.drops: list[dict] = []
+        self.drop_scans: list[dict] = []
         self.ports: list[dict] = []
         self.shots: list[float] = []
         self.dir = SESSION / f"job-{self.id}"
@@ -321,7 +323,8 @@ class Sandbox:
         if not self.keep_test_samples():
             raise RuntimeError("Test dosyası modu kapalı.")
         with self.lock:
-            self.test_samples_seeded = False
+            if self.test_samples_seeded or self.test_samples_seeding:
+                return {"ok": True}
         threading.Thread(target=self._seed_test_samples, daemon=True).start()
         return {"ok": True}
 
@@ -677,7 +680,19 @@ class Sandbox:
             elif op == "ports":
                 job.ports = [item for item in message.get("list", [])[:300] if isinstance(item, dict)]
             elif op == "drop":
-                job.drops.append({k: message.get(k) for k in ("path", "sha256", "size")})
+                record = {k: message.get(k) for k in ("path", "sha256", "size")}
+                raw = message.get("data")
+                sha = str(record.get("sha256") or "")
+                if isinstance(raw, str) and re.fullmatch(r"[a-f0-9]{64}", sha):
+                    try:
+                        blob = base64.b64decode(raw, validate=False)
+                        folder = job.dir / "drops"
+                        folder.mkdir(parents=True, exist_ok=True)
+                        (folder / f"{sha}.bin").write_bytes(blob)
+                        record["saved"] = True
+                    except Exception:  # noqa: BLE001
+                        record["saved"] = False
+                job.drops.append(record)
             elif op == "done":
                 job.finished = now
                 if job.status == "running":
@@ -874,7 +889,9 @@ class Sandbox:
             drops = list(job.drops)
             shots = list(job.shots)
         flows, dns_wire = self._flows(job)
-        return summarize(job, events, net, ports, drops, shots, flows, dns_wire)
+        data = summarize(job, events, net, ports, drops, shots, flows, dns_wire)
+        data["drops"] = list(job.drop_scans or drops)
+        return data
 
     def _flows(self, job: Job) -> tuple[list[dict], list[dict]]:
         if not job.started or not self.pcap_path.exists():
@@ -901,12 +918,39 @@ class Sandbox:
         file = job.dir / f"shot-{index}.jpg"
         return file.read_bytes() if file.exists() else None
 
+    def _scan_job_drops(self, job: Job) -> None:
+        scans = []
+        for drop in list(job.drops):
+            item = {
+                "path": drop.get("path"),
+                "sha256": drop.get("sha256"),
+                "size": drop.get("size"),
+                "scan": None,
+            }
+            sha = str(drop.get("sha256") or "")
+            blob = job.dir / "drops" / f"{sha}.bin"
+            if blob.exists():
+                item["scan"] = scan_dropped_file(blob, base_name(drop.get("path")))
+            scans.append(item)
+        job.drop_scans = scans
+
     def _persist(self, job: Job) -> None:
+        self._scan_job_drops(job)
         data = self.report(job.id)
         if data is None:
             return
         DYNAMIC.mkdir(parents=True, exist_ok=True)
-        data.pop("shots", None)
+        shot_dir = DYNAMIC / job.sha256
+        if shot_dir.exists():
+            shutil.rmtree(shot_dir, ignore_errors=True)
+        shot_dir.mkdir(parents=True, exist_ok=True)
+        kept = []
+        for index, shot in enumerate(data.get("shots") or []):
+            src = job.dir / f"shot-{index}.jpg"
+            if src.exists():
+                shutil.copy2(src, shot_dir / f"shot-{index}.jpg")
+                kept.append(shot)
+        data["shots"] = kept
         data["savedAt"] = time.time()
         (DYNAMIC / f"{job.sha256}.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
 
@@ -1076,6 +1120,52 @@ def base_name(path: str | None) -> str:
     if not path:
         return "?"
     return path.replace("/", "\\").rsplit("\\", 1)[-1]
+
+
+def scan_dropped_file(path: Path, name: str) -> dict:
+    script = (
+        "import json,sys\n"
+        "from app.engines.scan import scan_bytes\n"
+        "payload=open(sys.argv[1],'rb').read()\n"
+        "result=scan_bytes(payload, filename=sys.argv[2])\n"
+        "clam=result.engines.get('clamav') or {}\n"
+        "yara=result.engines.get('yara') or {}\n"
+        "print(json.dumps({"
+        "'clamav': clam.get('status'),"
+        "'classification': clam.get('classification'),"
+        "'signature': clam.get('signature'),"
+        "'yara': [item.get('rule') for item in (yara.get('matches') or [])]"
+        "}, ensure_ascii=False))\n"
+    )
+    remote = f"/tmp/zg-drop-{path.stem}.bin"
+    try:
+        copied = subprocess.run(
+            [str(DOCKER), "cp", str(path), f"zenguard-backend:{remote}"],
+            capture_output=True,
+            timeout=20,
+            creationflags=NO_WINDOW,
+        )
+        if copied.returncode != 0:
+            return {"error": "Dosya tarama motoruna aktarılamadı."}
+        out = subprocess.run(
+            [str(DOCKER), "exec", "zenguard-backend", "python", "-c", script, remote, name],
+            capture_output=True,
+            timeout=60,
+            creationflags=NO_WINDOW,
+        )
+        if out.returncode != 0 or not out.stdout:
+            err = (out.stderr or b"").decode("utf-8", "replace").strip().splitlines()
+            return {"error": err[-1][:180] if err else "Tarama başarısız."}
+        return json.loads(out.stdout.decode("utf-8"))
+    except (OSError, subprocess.TimeoutExpired, json.JSONDecodeError) as exc:
+        return {"error": str(exc)[:180]}
+    finally:
+        subprocess.run(
+            [str(DOCKER), "exec", "zenguard-backend", "rm", "-f", remote],
+            capture_output=True,
+            timeout=10,
+            creationflags=NO_WINDOW,
+        )
 
 
 def summarize(job: Job, events, net, ports, drops, shots, flows, dns_wire) -> dict:
@@ -1265,9 +1355,24 @@ def summarize(job: Job, events, net, ports, drops, shots, flows, dns_wire) -> di
 
     behaviors: list[dict] = []
 
+    mitre_map = {
+        "shell": ("T1059", "Komut ve betik yorumlayıcısı"),
+        "evasion": ("T1562.001", "Güvenlik aracını kapatma"),
+        "persist": ("T1547.001", "Açılış kaydı, Run anahtarı"),
+        "registry": ("T1112", "Kayıt defterini değiştirme"),
+        "drop": ("T1105", "Dosya bırakma"),
+        "mass": ("T1485", "Çok sayıda dosya yazma"),
+        "external": ("T1071", "Uygulama katmanı protokolü"),
+        "dns": ("T1071.004", "DNS"),
+        "http": ("T1071.001", "Web protokolü"),
+        "tls": ("T1071.001", "Web protokolü"),
+        "listen": ("T1571", "Alışılmadık port"),
+    }
+
     def add(key: str, points: int, title: str, detail: str) -> None:
         if not any(row["key"] == key for row in behaviors):
-            behaviors.append({"key": key, "points": points, "title": title, "detail": detail})
+            code, technique = mitre_map.get(key, ("", ""))
+            behaviors.append({"key": key, "points": points, "title": title, "detail": detail, "mitre": code, "mitreTitle": technique})
 
     children = [node for node in processes.values() if node["pid"] != job.root_pid]
     for node in children:
@@ -1459,10 +1564,14 @@ def cleanup_leftovers() -> None:
         (VM / name).unlink(missing_ok=True)
 
 
+class HostServer(ThreadingHTTPServer):
+    allow_reuse_address = False
+
+
 def main() -> None:
     VM.mkdir(parents=True, exist_ok=True)
     try:
-        server = ThreadingHTTPServer(("127.0.0.1", HOST_PORT), Handler)
+        server = HostServer(("127.0.0.1", HOST_PORT), Handler)
     except OSError:
         return
     cleanup_leftovers()

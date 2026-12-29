@@ -2,18 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bell, CircleHelp, ClipboardList, FolderLock, History, Monitor, ScanSearch, Settings, Users } from "lucide-react";
+import { CircleHelp, History, Monitor, ScanSearch, ScrollText } from "lucide-react";
 import { useHealth } from "@/components/use-health";
 
 const NAV = [
   { href: "/", label: "Tarama Merkezi", icon: ScanSearch },
   { href: "/history", label: "Analiz Geçmişi", icon: History },
   { href: "/makine", label: "Sanal makine", icon: Monitor },
-  { href: "/karantina", label: "Karantina", icon: FolderLock },
-  { href: "/denetim", label: "Denetim kaydı", icon: ClipboardList },
-  { href: "/kullanicilar", label: "Kullanıcılar", icon: Users },
-  { href: "/bildirimler", label: "Bildirimler", icon: Bell },
-  { href: "/ayarlar", label: "Ayarlar", icon: Settings },
+  { href: "/calistirma", label: "Çalıştırma geçmişi", icon: ScrollText },
   { href: "/sss", label: "Sıkça Sorulan Sorular", icon: CircleHelp },
 ];
 
@@ -35,7 +31,7 @@ export function Sidebar() {
   const { health, offline } = useHealth();
 
   return (
-    <aside className="zg-sidebar flex h-screen w-64 shrink-0 flex-col border-r border-emerald-900/40 text-white">
+    <aside className="zg-sidebar flex h-screen w-64 shrink-0 flex-col border-r border-emerald-900/40 text-white print:hidden">
       <div className="border-b border-white/10 px-3 py-3">
         <img
           src="/logo.jpg"

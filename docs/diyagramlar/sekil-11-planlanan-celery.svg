@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" id="sekil-11" viewBox="0 0 900 1124" width="900" height="1124" font-family="Arial, Inter, Helvetica, sans-serif" role="img" aria-label="Planlanan akış: Celery ile tarama">
+<title>Planlanan akış: Celery ile tarama</title>
+<rect x="0" y="0" width="900" height="1124" fill="#ffffff"/>
+<line x1="836.0" y1="74.0" x2="836.0" y2="1050.5" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 5"/>
+<line x1="724.0" y1="74.0" x2="724.0" y2="1050.5" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 5"/>
+<line x1="596.0" y1="74.0" x2="596.0" y2="1050.5" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 5"/>
+<line x1="470.0" y1="74.0" x2="470.0" y2="1050.5" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 5"/>
+<line x1="356.0" y1="74.0" x2="356.0" y2="1050.5" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 5"/>
+<line x1="234.0" y1="74.0" x2="234.0" y2="1050.5" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 5"/>
+<line x1="64.0" y1="74.0" x2="64.0" y2="1050.5" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 5"/>
+<rect x="229.0" y="191.5" width="10.0" height="143.0" fill="#d4d4d4" stroke="#222222" stroke-width="1.1"/>
+<rect x="719.0" y="481.5" width="10.0" height="208.5" fill="#d4d4d4" stroke="#222222" stroke-width="1.1"/>
+<rect x="591.0" y="390.0" width="10.0" height="392.5" fill="#d4d4d4" stroke="#222222" stroke-width="1.1"/>
+<rect x="11.0" y="28.0" width="106.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="181.0" y="28.0" width="106.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="303.0" y="28.0" width="106.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="417.0" y="28.0" width="106.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="543.0" y="28.0" width="106.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="671.0" y="28.0" width="106.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="783.0" y="28.0" width="106.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<polyline points="64.0,177.5 234.0,177.5" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polygon points="234.0,177.5 224.0,182.0 224.0,173.0" fill="#111111" stroke="#222222" stroke-width="1.3"/>
+<polyline points="239.0,231.0 356.0,231.0" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polygon points="356.0,231.0 346.0,235.5 346.0,226.5" fill="#111111" stroke="#222222" stroke-width="1.3"/>
+<polyline points="239.0,284.5 470.0,284.5" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polygon points="470.0,284.5 460.0,289.0 460.0,280.0" fill="#111111" stroke="#222222" stroke-width="1.3"/>
+<polyline points="229.0,322.5 64.0,322.5" fill="none" stroke="#222222" stroke-width="1.3" stroke-dasharray="6 4"/>
+<polyline points="74.0,317.5 64.0,322.5 74.0,327.5" fill="none" stroke="#222222" stroke-width="1.4"/>
+<polyline points="470.0,376.0 596.0,376.0" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polygon points="596.0,376.0 586.0,380.5 586.0,371.5" fill="#111111" stroke="#222222" stroke-width="1.3"/>
+<polyline points="591.0,414.0 356.0,414.0" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polygon points="356.0,414.0 366.0,409.5 366.0,418.5" fill="#111111" stroke="#222222" stroke-width="1.3"/>
+<polyline points="601.0,467.5 724.0,467.5" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polygon points="724.0,467.5 714.0,472.0 714.0,463.0" fill="#111111" stroke="#222222" stroke-width="1.3"/>
+<polyline points="729.0,536.5 836.0,536.5" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polygon points="836.0,536.5 826.0,541.0 826.0,532.0" fill="#111111" stroke="#222222" stroke-width="1.3"/>
+<polyline points="836.0,574.5 729.0,574.5" fill="none" stroke="#222222" stroke-width="1.3" stroke-dasharray="6 4"/>
+<polyline points="739.0,569.5 729.0,574.5 739.0,579.5" fill="none" stroke="#222222" stroke-width="1.4"/>
+<polyline points="729.0,593.5 755.0,593.5 755.0,624.5 729.0,624.5" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polygon points="729.0,624.5 739.0,620.0 739.0,629.0" fill="#111111" stroke="#222222" stroke-width="1.3"/>
+<polyline points="719.0,678.0 601.0,678.0" fill="none" stroke="#222222" stroke-width="1.3" stroke-dasharray="6 4"/>
+<polyline points="611.0,673.0 601.0,678.0 611.0,683.0" fill="none" stroke="#222222" stroke-width="1.4"/>
+<polyline points="601.0,697.0 627.0,697.0 627.0,717.0 601.0,717.0" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polygon points="601.0,717.0 611.0,712.5 611.0,721.5" fill="#111111" stroke="#222222" stroke-width="1.3"/>
+<polyline points="591.0,770.5 356.0,770.5" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polygon points="356.0,770.5 366.0,766.0 366.0,775.0" fill="#111111" stroke="#222222" stroke-width="1.3"/>
+<polyline points="64.0,856.0 234.0,856.0" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polygon points="234.0,856.0 224.0,860.5 224.0,851.5" fill="#111111" stroke="#222222" stroke-width="1.3"/>
+<polyline points="234.0,909.5 356.0,909.5" fill="none" stroke="#222222" stroke-width="1.3"/>
+<polygon points="356.0,909.5 346.0,914.0 346.0,905.0" fill="#111111" stroke="#222222" stroke-width="1.3"/>
+<polyline points="356.0,963.0 234.0,963.0" fill="none" stroke="#222222" stroke-width="1.3" stroke-dasharray="6 4"/>
+<polyline points="244.0,958.0 234.0,963.0 244.0,968.0" fill="none" stroke="#222222" stroke-width="1.4"/>
+<polyline points="234.0,1016.5 64.0,1016.5" fill="none" stroke="#222222" stroke-width="1.3" stroke-dasharray="6 4"/>
+<polyline points="74.0,1011.5 64.0,1016.5 74.0,1021.5" fill="none" stroke="#222222" stroke-width="1.4"/>
+<rect x="19.0" y="788.5" width="377.0" height="242.0" fill="none" stroke="#555555" stroke-width="1.2"/>
+<rect x="11.0" y="1050.5" width="106.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="181.0" y="1050.5" width="106.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="303.0" y="1050.5" width="106.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="417.0" y="1050.5" width="106.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="543.0" y="1050.5" width="106.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="671.0" y="1050.5" width="106.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<rect x="783.0" y="1050.5" width="106.0" height="46.0" fill="#e9e9e9" stroke="#222222" stroke-width="1.4"/>
+<text x="64.0" y="48.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">Next.js</text>
+<text x="64.0" y="65.0" font-size="11.5" text-anchor="middle" fill="#333333">arayüz</text>
+<text x="234.0" y="48.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">FastAPI</text>
+<text x="234.0" y="65.0" font-size="11.5" text-anchor="middle" fill="#333333">analyses router</text>
+<text x="356.0" y="48.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">PostgreSQL</text>
+<text x="356.0" y="65.0" font-size="11.5" text-anchor="middle" fill="#333333">analyses tablosu</text>
+<text x="470.0" y="48.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">Redis</text>
+<text x="470.0" y="65.0" font-size="11.5" text-anchor="middle" fill="#333333">görev kuyruğu</text>
+<text x="596.0" y="48.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">Celery worker</text>
+<text x="596.0" y="65.0" font-size="11.5" text-anchor="middle" fill="#333333">ayrı süreç</text>
+<text x="724.0" y="48.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">Sandbox</text>
+<text x="724.0" y="65.0" font-size="11.5" text-anchor="middle" fill="#333333">ağsız konteyner</text>
+<text x="836.0" y="48.0" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">ClamAV</text>
+<text x="836.0" y="65.0" font-size="11.5" text-anchor="middle" fill="#333333">clamd servisi</text>
+<polygon points="14.0,98.0 876.0,98.0 886.0,108.0 886.0,126.0 14.0,126.0" fill="#f6f6f6" stroke="#666666"/>
+<polyline points="876.0,98.0 876.0,108.0 886.0,108.0" fill="none" stroke="#666666"/>
+<text x="24.0" y="116.0" font-size="12.5" text-anchor="start" fill="#333333" font-style="italic">PLANLANAN TASARIM (Faz 4). Kaynak: ARCHITECTURE.md, bölüm 6. Bu akış kodda henüz yoktur; çalışan akış Şekil 6–8&#x27;dedir.</text>
+<rect x="72.7" y="141.0" width="152.6" height="15.5" fill="#ffffff"/>
+<text x="149.0" y="153.0" font-size="13" text-anchor="middle" fill="#111111">1. POST /api/v1/analyses</text>
+<rect x="97.6" y="156.5" width="102.8" height="15.5" fill="#ffffff"/>
+<text x="149.0" y="168.5" font-size="13" text-anchor="middle" fill="#111111">(multipart dosya)</text>
+<rect x="261.7" y="194.5" width="71.7" height="15.5" fill="#ffffff"/>
+<text x="297.5" y="206.5" font-size="13" text-anchor="middle" fill="#111111">2. INSERT:</text>
+<rect x="248.1" y="210.0" width="98.9" height="15.5" fill="#ffffff"/>
+<text x="297.5" y="222.0" font-size="13" text-anchor="middle" fill="#111111">status = queued</text>
+<rect x="259.1" y="248.0" width="190.9" height="15.5" fill="#ffffff"/>
+<text x="354.5" y="260.0" font-size="13" text-anchor="middle" fill="#111111">3. zenguard.analyze_sample(id)</text>
+<rect x="283.6" y="263.5" width="141.8" height="15.5" fill="#ffffff"/>
+<text x="354.5" y="275.5" font-size="13" text-anchor="middle" fill="#111111">görevini kuyruğa bırakır</text>
+<rect x="70.8" y="301.5" width="151.3" height="15.5" fill="#ffffff"/>
+<text x="146.5" y="313.5" font-size="13" text-anchor="middle" fill="#111111">4. 202: id, sha256, status</text>
+<rect x="484.8" y="339.5" width="96.3" height="15.5" fill="#ffffff"/>
+<text x="533.0" y="351.5" font-size="13" text-anchor="middle" fill="#111111">5. Görevi teslim</text>
+<rect x="517.0" y="355.0" width="32.0" height="15.5" fill="#ffffff"/>
+<text x="533.0" y="367.0" font-size="13" text-anchor="middle" fill="#111111">eder</text>
+<rect x="386.9" y="393.0" width="173.2" height="15.5" fill="#ffffff"/>
+<text x="473.5" y="405.0" font-size="13" text-anchor="middle" fill="#111111">6. UPDATE: status = running</text>
+<rect x="619.1" y="431.0" width="86.9" height="15.5" fill="#ffffff"/>
+<text x="662.5" y="443.0" font-size="13" text-anchor="middle" fill="#111111">7. Tek seferlik</text>
+<rect x="606.4" y="446.5" width="112.2" height="15.5" fill="#ffffff"/>
+<text x="662.5" y="458.5" font-size="13" text-anchor="middle" fill="#111111">konteyneri başlatır</text>
+<rect x="759.3" y="484.5" width="46.4" height="15.5" fill="#ffffff"/>
+<text x="782.5" y="496.5" font-size="13" text-anchor="middle" fill="#111111">8. Unix</text>
+<rect x="754.2" y="500.0" width="56.5" height="15.5" fill="#ffffff"/>
+<text x="782.5" y="512.0" font-size="13" text-anchor="middle" fill="#111111">soketiyle</text>
+<rect x="746.0" y="515.5" width="73.1" height="15.5" fill="#ffffff"/>
+<text x="782.5" y="527.5" font-size="13" text-anchor="middle" fill="#111111">INSTREAM</text>
+<rect x="735.4" y="553.5" width="94.2" height="15.5" fill="#ffffff"/>
+<text x="782.5" y="565.5" font-size="13" text-anchor="middle" fill="#111111">9. İmza sonucu</text>
+<rect x="760.0" y="593.5" width="114.3" height="15.5" fill="#ffffff"/>
+<text x="763.0" y="605.5" font-size="13" text-anchor="start" fill="#111111">10. YARA ve statik</text>
+<rect x="760.0" y="609.0" width="46.5" height="15.5" fill="#ffffff"/>
+<text x="763.0" y="621.0" font-size="13" text-anchor="start" fill="#111111">tarama</text>
+<rect x="629.5" y="641.5" width="61.0" height="15.5" fill="#ffffff"/>
+<text x="660.0" y="653.5" font-size="13" text-anchor="middle" fill="#111111">11. Motor</text>
+<rect x="607.1" y="657.0" width="105.7" height="15.5" fill="#ffffff"/>
+<text x="660.0" y="669.0" font-size="13" text-anchor="middle" fill="#111111">sonuçları (JSON)</text>
+<rect x="632.0" y="699.2" width="153.4" height="15.5" fill="#ffffff"/>
+<text x="635.0" y="711.2" font-size="13" text-anchor="start" fill="#111111">12. Risk puanını hesaplar</text>
+<rect x="373.1" y="734.0" width="200.7" height="15.5" fill="#ffffff"/>
+<text x="473.5" y="746.0" font-size="13" text-anchor="middle" fill="#111111">13. UPDATE: status = completed,</text>
+<rect x="420.3" y="749.5" width="106.5" height="15.5" fill="#ffffff"/>
+<text x="473.5" y="761.5" font-size="13" text-anchor="middle" fill="#111111">risk_score, report</text>
+<polygon points="19.0,788.5 66.4,788.5 66.4,802.5 58.4,810.5 19.0,810.5" fill="#e9e9e9" stroke="#222222" stroke-width="1.2"/>
+<text x="27.0" y="804.5" font-size="13" text-anchor="start" fill="#111111" font-weight="700">loop</text>
+<rect x="71.4" y="792.5" width="276.2" height="15.5" fill="#ffffff"/>
+<text x="74.4" y="804.5" font-size="13" text-anchor="start" fill="#111111" font-weight="700">[her 2 saniyede bir, sonuç durumuna kadar]</text>
+<rect x="121.8" y="819.5" width="54.4" height="15.5" fill="#ffffff"/>
+<text x="149.0" y="831.5" font-size="13" text-anchor="middle" fill="#111111">14. GET</text>
+<rect x="88.2" y="835.0" width="121.6" height="15.5" fill="#ffffff"/>
+<text x="149.0" y="847.0" font-size="13" text-anchor="middle" fill="#111111">/api/v1/analyses/{id}</text>
+<rect x="254.1" y="873.0" width="81.8" height="15.5" fill="#ffffff"/>
+<text x="295.0" y="885.0" font-size="13" text-anchor="middle" fill="#111111">15. SELECT:</text>
+<rect x="258.8" y="888.5" width="72.5" height="15.5" fill="#ffffff"/>
+<text x="295.0" y="900.5" font-size="13" text-anchor="middle" fill="#111111">analiz satırı</text>
+<rect x="241.8" y="926.5" width="106.5" height="15.5" fill="#ffffff"/>
+<text x="295.0" y="938.5" font-size="13" text-anchor="middle" fill="#111111">16. Durum, puan,</text>
+<rect x="276.8" y="942.0" width="36.4" height="15.5" fill="#ffffff"/>
+<text x="295.0" y="954.0" font-size="13" text-anchor="middle" fill="#111111">rapor</text>
+<rect x="80.0" y="980.0" width="138.1" height="15.5" fill="#ffffff"/>
+<text x="149.0" y="992.0" font-size="13" text-anchor="middle" fill="#111111">17. 200: AnalysisDetail</text>
+<rect x="124.3" y="995.5" width="49.4" height="15.5" fill="#ffffff"/>
+<text x="149.0" y="1007.5" font-size="13" text-anchor="middle" fill="#111111">(JSON)</text>
+<text x="64.0" y="1070.5" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">Next.js</text>
+<text x="64.0" y="1087.5" font-size="11.5" text-anchor="middle" fill="#333333">arayüz</text>
+<text x="234.0" y="1070.5" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">FastAPI</text>
+<text x="234.0" y="1087.5" font-size="11.5" text-anchor="middle" fill="#333333">analyses router</text>
+<text x="356.0" y="1070.5" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">PostgreSQL</text>
+<text x="356.0" y="1087.5" font-size="11.5" text-anchor="middle" fill="#333333">analyses tablosu</text>
+<text x="470.0" y="1070.5" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">Redis</text>
+<text x="470.0" y="1087.5" font-size="11.5" text-anchor="middle" fill="#333333">görev kuyruğu</text>
+<text x="596.0" y="1070.5" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">Celery worker</text>
+<text x="596.0" y="1087.5" font-size="11.5" text-anchor="middle" fill="#333333">ayrı süreç</text>
+<text x="724.0" y="1070.5" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">Sandbox</text>
+<text x="724.0" y="1087.5" font-size="11.5" text-anchor="middle" fill="#333333">ağsız konteyner</text>
+<text x="836.0" y="1070.5" font-size="14" text-anchor="middle" fill="#111111" font-weight="700">ClamAV</text>
+<text x="836.0" y="1087.5" font-size="11.5" text-anchor="middle" fill="#333333">clamd servisi</text>
+</svg>
